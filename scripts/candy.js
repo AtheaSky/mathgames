@@ -233,9 +233,9 @@ function answerAttempt(ansCardId) {
     if (ansChose == currentAns) {
       // Candy animation
       let candyAnim = document.getElementById("candyAnim");
-      candyAnim.style.animation = "fadeInFull 0.5s";
+      candyAnim.style.animation = "fadeInFull 0.25s";
       setTimeout(() => {
-        candyAnim.style.animation = "fadeRise 1.5s";
+        candyAnim.style.animation = "fadeRise 1.0s";
       }, 500);
 
       // Increase candy score
@@ -250,7 +250,7 @@ function answerAttempt(ansCardId) {
       // Delay advancing game for animation
       setTimeout(() => {
         advanceGame();
-      }, 2000);
+      }, 1250);
     } else {
       // If incorrect, advance game immediately
       advanceGame();
