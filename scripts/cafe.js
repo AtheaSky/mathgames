@@ -19,7 +19,7 @@ var petNum, petType, treatType;
 var modeText = "";
 modeText += `<span onclick="chooseMode('#')" class="btn clickVan">#</span> `;
 modeText += `<span onclick="chooseMode('+')" class="btn clickVan">+</span> `;
-modeText += `<span onclick="chooseMode('÷')" class="btn clickVan">÷</span>`;
+modeText += `<span onclick="divModal()" class="btn clickVan">÷</span>`;
 speechBox.innerHTML = modeText;
 
 // ----- CUSTOM CURSOR
@@ -96,6 +96,35 @@ function choosePet(petChoice) {
 // Random number 1-12 inclusive
 var countTo;
 
+function divModal() {
+  // Modal to ask div range
+  const divModal = `<div class="modal" id="divModal"> \
+        <div class="modal-content" id="divModal"> \
+        <p>X ÷ Y</p> \
+        <div> \
+          <label>X Range:</label> \
+          <input type="number" id="xMin" min="1" max="1000" value="2" /> to \
+          <input type="number" id="xMax" min="1" max="1000" value="15" /> \
+        </div> \
+        <div> \
+          <label>Y Range:</label> \
+          <input type="number" id="yMin" min="1" max="1000" value="1" /> to \
+          <input type="number" id="yMax" min="1" max="1000" value="10" /> \
+        </div> \
+        <br> \
+        <span \
+            onClick="chooseMode('÷')" \
+            class="modalBtn btn"> \
+            Go! \
+            </span> \
+        </div> \
+    </div>`;
+
+  // Insert modal into page and open
+  document.querySelector("body").innerHTML += divModal;
+  document.getElementById("divModal").style.display = "block";
+}
+
 function chooseMode(mode) {
   // Hide mode label
   document.getElementById("speechLabel").hidden = true;
@@ -111,16 +140,32 @@ function chooseMode(mode) {
 
     speechBox.innerHTML = `${x} + ${y}`;
   } else if (mode == "÷") {
-    // Generate number 1-12 for division
-    countTo = Math.floor(Math.random() * 12) + 1;
+    // // Generate number 1-12 for division
+    // countTo = Math.floor(Math.random() * 12) + 1;
 
-    // Generate factor 1-10
-    let fac2 = Math.floor(Math.random() * 10) + 1;
-    // Get other factor
-    let fac1 = countTo * fac2;
+    // // Generate factor 1-10
+    // let fac2 = Math.floor(Math.random() * 10) + 1;
+    // // Get other factor
+    // let fac1 = countTo * fac2;
 
-    // Display
-    speechBox.innerHTML = `${fac1} ÷ ${fac2}`;
+    // // Display
+    // speechBox.innerHTML = `${fac1} ÷ ${fac2}`;
+
+    // Close div modal
+    document.getElementById("divModal").style.display = "none";
+
+    // Get ranges from modal
+    xMin = +document.getElementById("xMin").value;
+    xMax = +document.getElementById("xMax").value;
+    yMin = +document.getElementById("yMin").value;
+    yMax = +document.getElementById("yMax").value;
+
+    let qa = getQA(1, "÷", xMin, xMax, yMin, yMax);
+    let question = qa[0][0];
+    let answer = qa[1][0];
+    speechBox.innerHTML = question;
+    console.log(question);
+    countTo = answer;
   } else {
     // Generate number 1-12 for regular
     countTo = Math.floor(Math.random() * 12) + 1;

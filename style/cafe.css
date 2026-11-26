@@ -96,3 +96,10 @@ img {
 .btn {
   cursor: pointer;
 }
+
+#divModal p {
+  font-size: 16pt;
+}
+#divModal {
+  font-size: 12pt;
+}
