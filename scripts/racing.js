@@ -49,6 +49,8 @@ function start() {
   let yMin = +document.getElementById("yMin").value;
   let yMax = +document.getElementById("yMax").value;
   let operator = document.getElementById("operator").value;
+  let p1Col = document.getElementById("p1Col").value;
+  let p2Col = document.getElementById("p2Col").value;
 
   let p1qa = getQA(8, operator, xMin, xMax, yMin, yMax);
   let p2qa = getQA(8, operator, xMin, xMax, yMin, yMax);
@@ -72,6 +74,10 @@ function start() {
       document.getElementById(`p${i + 1}q${j + 1}`).innerHTML = questions[i][j];
     }
   }
+
+  // Place cars
+  document.getElementById("car1").src = `images/${p1Col}.png`;
+  document.getElementById("car2").src = `images/${p2Col}.png`;
 }
 
 let currentQuestion;
