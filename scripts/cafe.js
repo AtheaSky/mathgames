@@ -3,7 +3,7 @@ const variants = {
   cat: 4,
   hamster: 3,
   bird: 4,
-  dog: 2,
+  dog: 3,
 };
 
 // ----- ENVIRONMENT SETUP
