@@ -140,17 +140,6 @@ function chooseMode(mode) {
 
     speechBox.innerHTML = `${x} + ${y}`;
   } else if (mode == "÷") {
-    // // Generate number 1-12 for division
-    // countTo = Math.floor(Math.random() * 12) + 1;
-
-    // // Generate factor 1-10
-    // let fac2 = Math.floor(Math.random() * 10) + 1;
-    // // Get other factor
-    // let fac1 = countTo * fac2;
-
-    // // Display
-    // speechBox.innerHTML = `${fac1} ÷ ${fac2}`;
-
     // Close div modal
     document.getElementById("divModal").style.display = "none";
 

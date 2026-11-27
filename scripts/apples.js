@@ -9,11 +9,41 @@ signBox.style.top = topBase - 110 + "px";
 var modeText = "";
 // modeText += `<font size="6pt">Mode?</font><br>`;
 modeText += `<span onclick="chooseMode('#')" class="btn clickVan">#</span> `;
-modeText += `<span onclick="chooseMode('+')" class="btn clickVan">+</span>`;
+modeText += `<span onclick="chooseMode('+')" class="btn clickVan">+</span> `;
+modeText += `<span onclick="divModal()" class="btn clickVan">÷</span>`;
 signBox.innerHTML = modeText;
 
 // Random number 1-12 inclusive
 var countTo;
+
+function divModal() {
+  // Modal to ask div range
+  const divModal = `<div class="modal" id="divModal"> \
+        <div class="modal-content" id="divModal"> \
+        <p>X ÷ Y</p> \
+        <div> \
+          <label>X Range:</label> \
+          <input type="number" id="xMin" min="1" max="1000" value="2" /> to \
+          <input type="number" id="xMax" min="1" max="1000" value="15" /> \
+        </div> \
+        <div> \
+          <label>Y Range:</label> \
+          <input type="number" id="yMin" min="1" max="1000" value="1" /> to \
+          <input type="number" id="yMax" min="1" max="1000" value="10" /> \
+        </div> \
+        <br> \
+        <span \
+            onClick="chooseMode('÷')" \
+            class="modalBtn btn"> \
+            Go! \
+            </span> \
+        </div> \
+    </div>`;
+
+  // Insert modal into page and open
+  document.querySelector("body").innerHTML += divModal;
+  document.getElementById("divModal").style.display = "block";
+}
 
 // ----- CUSTOM CURSOR
 // const cursor = document.querySelector(".cursor");
@@ -74,85 +104,104 @@ function chooseMode(mode) {
     var y = countTo - x;
 
     signBox.innerHTML = `${x} + ${y}`;
+  } else if (mode == "÷") {
+    // Close div modal
+    document.getElementById("divModal").style.display = "none";
+
+    // Get ranges from modal
+    xMin = +document.getElementById("xMin").value;
+    xMax = +document.getElementById("xMax").value;
+    yMin = +document.getElementById("yMin").value;
+    yMax = +document.getElementById("yMax").value;
+
+    let qa = getQA(1, "÷", xMin, xMax, yMin, yMax);
+    let question = qa[0][0];
+    let answer = qa[1][0];
+    document.getElementById("signBox").innerHTML = question;
+    console.log(question);
+    countTo = answer;
   } else {
     // Generate number 1-10 for regular
     countTo = Math.floor(Math.random() * 10) + 1;
     signBox.innerHTML = countTo;
   }
   console.log(`GOAL: ${countTo}`);
+  placeApples();
 }
 
-// ----- Generate apples
-var container = document.getElementById("treeArea");
-var minWidth = document.body.offsetWidth / 2 + 150;
-var rangeWidth = document.body.offsetWidth - 200 - minWidth;
+function placeApples() {
+  // ----- Generate apples
+  var container = document.getElementById("treeArea");
+  var minWidth = document.body.offsetWidth / 2 + 150;
+  var rangeWidth = document.body.offsetWidth - 200 - minWidth;
 
-var minHeight = 150;
-var rangeHeight = document.body.offsetHeight - 100 - minHeight;
+  var minHeight = 150;
+  var rangeHeight = document.body.offsetHeight - 100 - minHeight;
 
-// ----- Create apples with random locations
-// Create
-for (var i = 0; i < 10; i++) {
-  container.innerHTML += `<img src="./images/apple.png" width="45px" class="movable" id="apple${i}" draggable="false" />`;
-  var newApple = document.getElementById(`apple${i}`);
+  // ----- Create apples with random locations
+  // Create
+  for (var i = 0; i < 10; i++) {
+    container.innerHTML += `<img src="./images/apple.png" width="45px" class="movable" id="apple${i}" draggable="false" />`;
+    var newApple = document.getElementById(`apple${i}`);
 
-  // Position
-  var x = Math.round(Math.random() * rangeWidth + minWidth);
-  var y = Math.round(Math.random() * rangeHeight + minHeight);
+    // Position
+    var x = Math.round(Math.random() * rangeWidth + minWidth);
+    var y = Math.round(Math.random() * rangeHeight + minHeight);
 
-  // ----- Adjust
-  // If highter void, raise
-  if (y > 380 && y < 480) {
-    // console.log(`Raising #${i + 1} to y${y - 100}`);
-    y -= 100;
-    // If lower void, lower
-  } else if (y > 480 && y < 570) {
-    // console.log(`Lowering #${i + 1} to y${y + 70}`);
-    y += 70;
-    if (x < 1233) {
+    // ----- Adjust
+    // If highter void, raise
+    if (y > 380 && y < 480) {
+      // console.log(`Raising #${i + 1} to y${y - 100}`);
+      y -= 100;
+      // If lower void, lower
+    } else if (y > 480 && y < 570) {
+      // console.log(`Lowering #${i + 1} to y${y + 70}`);
+      y += 70;
+      if (x < 1233) {
+        y += 20;
+      }
+    }
+    // If floating corner, move
+    // Top left
+    if (y < 250 && x < 1000) {
+      console.log(`Moving #${i + 1} from top left`);
+      y += 100;
+      // Top right
+    } else if (y < 230 && x > 1250) {
+      console.log(`Moving #${i + 1} from top right`);
+      x -= 50;
       y += 20;
     }
-  }
-  // If floating corner, move
-  // Top left
-  if (y < 250 && x < 1000) {
-    console.log(`Moving #${i + 1} from top left`);
-    y += 100;
-    // Top right
-  } else if (y < 230 && x > 1250) {
-    console.log(`Moving #${i + 1} from top right`);
-    x -= 50;
-    y += 20;
+
+    // Place
+    newApple.style.left = x + "px";
+    newApple.style.top = y + "px";
+    // console.log(`Placed apple ${i + 1} at x${x} y${y}`);
+
+    // Assign cursor
+    // newApple.addEventListener("mouseenter", () => {
+    //   cursor.style.backgroundImage = 'url("./images/grab-open.png")';
+    // });
+    // newApple.addEventListener("mouseout", () => {
+    //   cursor.style.backgroundImage = 'url("./images/default.png")';
+    // });
   }
 
-  // Place
-  newApple.style.left = x + "px";
-  newApple.style.top = y + "px";
-  // console.log(`Placed apple ${i + 1} at x${x} y${y}`);
+  // Cursor
+  // document.querySelectorAll(".movable").forEach((btn) => {
+  //   btn.addEventListener("mouseenter", () => {
+  //     cursor.style.backgroundImage = 'url("./images/grab-open.png")';
+  //   });
+  // });
+  // document.querySelectorAll(".movable").forEach((btn) => {
+  //   btn.addEventListener("mouseout", () => {
+  //     cursor.style.backgroundImage = 'url("./images/default.png")';
+  //   });
+  // });
 
-  // Assign cursor
-  // newApple.addEventListener("mouseenter", () => {
-  //   cursor.style.backgroundImage = 'url("./images/grab-open.png")';
-  // });
-  // newApple.addEventListener("mouseout", () => {
-  //   cursor.style.backgroundImage = 'url("./images/default.png")';
-  // });
+  apple = document.getElementsByClassName("movable");
+  for (snack of apple) snack.onmousedown = dragElement;
 }
-
-// Cursor
-// document.querySelectorAll(".movable").forEach((btn) => {
-//   btn.addEventListener("mouseenter", () => {
-//     cursor.style.backgroundImage = 'url("./images/grab-open.png")';
-//   });
-// });
-// document.querySelectorAll(".movable").forEach((btn) => {
-//   btn.addEventListener("mouseout", () => {
-//     cursor.style.backgroundImage = 'url("./images/default.png")';
-//   });
-// });
-
-apple = document.getElementsByClassName("movable");
-for (snack of apple) snack.onmousedown = dragElement;
 
 var activeApple = "";
 
