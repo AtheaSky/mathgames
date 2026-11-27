@@ -163,7 +163,7 @@ function chooseMode(mode) {
     let qa = getQA(1, "÷", xMin, xMax, yMin, yMax);
     let question = qa[0][0];
     let answer = qa[1][0];
-    speechBox.innerHTML = question;
+    document.getElementById("speechBox").innerHTML = question;
     console.log(question);
     countTo = answer;
   } else {
