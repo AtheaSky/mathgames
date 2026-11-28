@@ -23,13 +23,13 @@ function divModal() {
         <p>X ÷ Y</p> \
         <div> \
           <label>X Range:</label> \
-          <input type="number" id="xMin" min="1" max="1000" value="2" /> to \
-          <input type="number" id="xMax" min="1" max="1000" value="15" /> \
+          <input type="number" id="xMin" min="1" max="10" value="1" /> to \
+          <input type="number" id="xMax" min="1" max="10" value="10" /> \
         </div> \
         <div> \
           <label>Y Range:</label> \
-          <input type="number" id="yMin" min="1" max="1000" value="1" /> to \
-          <input type="number" id="yMax" min="1" max="1000" value="10" /> \
+          <input type="number" id="yMin" min="1" max="10" value="1" /> to \
+          <input type="number" id="yMax" min="1" max="10" value="10" /> \
         </div> \
         <br> \
         <span \

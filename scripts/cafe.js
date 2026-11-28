@@ -103,13 +103,13 @@ function divModal() {
         <p>X ÷ Y</p> \
         <div> \
           <label>X Range:</label> \
-          <input type="number" id="xMin" min="1" max="1000" value="2" /> to \
-          <input type="number" id="xMax" min="1" max="1000" value="15" /> \
+          <input type="number" id="xMin" min="1" max="100" value="1" /> to \
+          <input type="number" id="xMax" min="1" max="100" value="15" /> \
         </div> \
         <div> \
           <label>Y Range:</label> \
-          <input type="number" id="yMin" min="1" max="1000" value="1" /> to \
-          <input type="number" id="yMax" min="1" max="1000" value="10" /> \
+          <input type="number" id="yMin" min="1" max="100" value="1" /> to \
+          <input type="number" id="yMax" min="1" max="100" value="10" /> \
         </div> \
         <br> \
         <span \
@@ -166,12 +166,12 @@ function chooseMode(mode) {
 // ----- TREAT
 var playState = true;
 
-// Create treat when treat bag clicked
-const snackSpot = document.getElementById("snackSpot");
-const treatBag = document.getElementById("treatBag");
-
 var nextID = 0;
 function createTreat(e) {
+  // Create treat when treat bag clicked
+  const snackSpot = document.getElementById("snackSpot");
+  const treatBag = document.getElementById("treatBag");
+
   if (playState) {
     snackSpot.innerHTML += `<img src="./images/${petType}_treat.png" width="100px" class="movable" id="treat${nextID}" draggable="false" />`;
     var newTreat = document.getElementById(`treat${nextID}`);
